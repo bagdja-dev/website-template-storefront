@@ -1,6 +1,6 @@
 {
   "slug": "store-classic",
-  "version": "1.0.0",
+  "version": "1.0.7",
   "rendererApiVersion": 1,
   "sections": [
     "hero",
@@ -25,6 +25,8 @@
   "capabilities": [
     "server_render",
     "preview",
-    "catalog_read"
+    "catalog_read",
+    "order_detail",
+    "client_bundle"
   ]
 }
