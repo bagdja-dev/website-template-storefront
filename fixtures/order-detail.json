@@ -1,0 +1,30 @@
+{
+  "isPreview": true,
+  "websiteSlug": "/toko-nusantara",
+  "profile": { "name": "Toko Nusantara" },
+  "templateTheme": {},
+  "websiteTheme": {},
+  "page": {
+    "type": "order_detail",
+    "transaction": {
+      "title": "Detail Transaksi",
+      "reference": "INV-DEMO-001",
+      "statusLabel": "Menunggu pembayaran",
+      "paymentModeLabel": "Sudah checkout",
+      "createdAt": "2026-11-09T08:00:00.000Z",
+      "subtotalLabel": "Rp750.000",
+      "shippingLabel": "Rp15.000",
+      "totalLabel": "Rp765.000",
+      "items": [
+        {
+          "key": "item-1",
+          "name": "Tas Kulit Arunika",
+          "quantity": 1,
+          "unitPriceLabel": "Rp750.000",
+          "totalLabel": "Rp750.000"
+        }
+      ]
+    },
+    "actions": ["order.retry_payment", "order.cancel"]
+  }
+}

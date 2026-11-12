@@ -4,13 +4,26 @@ External sample package inspired by Bagdja's Store Classic renderer. This reposi
 
 ## Contract
 
-- Package version: `1.0.7`
-- Template slug: `store-classic`
-- `rendererApiVersion`: `1`
-- Entry point: `dist/server.cjs`
+- Package version: `1.1.0`
+- Template slug: `storefront-classic` (slug `store-classic` dicadangkan untuk template bawaan Bagdja)
+- `manifestVersion`: `1`, `rendererApiVersion`: `1`
+- Entry point: `dist/server.cjs` (wajib), `dist/client.js` (opsional) — dinyatakan di `manifest.entry`
 - Export: `render(props)`
 - Runtime platform dependency: React `18.3.x`
 - Server entrypoint: receive Bagdja props and return a React element; optional browser code is a separate `client.js` bundle
+
+Sejak `1.1.0`, `manifest.json` memakai format manifest package eksternal
+(`plan/website-builder/template-submission-review-publication-flow.md` §6):
+kosakata `capabilities` sama dengan API Website Builder (`catalog`, `cart`,
+`checkout`, …), halaman yang dirender penuh oleh template dinyatakan di
+`pageOverrides` (`order_detail`, `header`), dan halaman contoh untuk website
+baru di `defaultPages`. Nilai lama `server_render`, `preview`, `catalog_read`,
+`client_bundle`, dan `order_detail` di `capabilities` tidak berlaku lagi.
+
+Saat didaftarkan di Website Platform, Bagdja membaca `manifest.json` dan
+`dist/` langsung dari tarball npm (tanpa menjalankan script install/build),
+lalu me-render template dengan fixture standar Bagdja
+(`bagdja-website-template-runtime/fixtures/`), bukan fixture di repo ini.
 
 The package contains no Bagdja internal imports, production API credentials, server actions, or direct tenant secret access.
 
@@ -57,9 +70,24 @@ pages, including pages that display private transaction data.
 
 ```sh
 npm install
+npm run dev
 npm test
 npm run build
 ```
+
+`npm run dev` opens a local preview at `http://127.0.0.1:4173`. Choose a
+fixture and desktop/mobile width from the toolbar. Changes in `src/` and
+`fixtures/` refresh automatically. The `home`, `empty`, and `order-detail`
+fixtures are mock props only; no Bagdja API, tenant data, or host actions are
+used. The preview loads `src/client.js` inside an iframe sandbox that allows
+scripts but not same-origin access, so designers can exercise their browser
+enhancements against fixture props. This local development behavior does not
+enable the bundle in Bagdja Studio or production runtime.
+
+Use this repository as a starting sample: create a new designer repository
+from it, then replace the renderer and fixtures while preserving the package
+and manifest contract. The local preview is a development aid, not a substitute
+for Bagdja Studio/reviewer preview or the isolated production runtime.
 
 Versions `1.0.1` and `1.0.2` fix tenant-aware links for home, navigation,
 product, and category routes. Version `1.0.3` adds a header-only SSR mode for
@@ -77,7 +105,7 @@ package and must be approved by exact version in the renderer deployment.
 ## Submission coordinates
 
 ```text
-@bagdja/storefront-classic-template@1.0.7
+@bagdja/storefront-classic-template@1.1.0
 ```
 
 Bagdja should import the exact npm coordinate into an isolated verification pipeline, package the verified output as a digest-named immutable artifact, and add it to the runtime registry only after approval. The package must never be imported directly by the production Next.js renderer.

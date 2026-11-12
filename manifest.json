@@ -1,7 +1,11 @@
 {
-  "slug": "store-classic",
-  "version": "1.0.7",
+  "manifestVersion": 1,
+  "slug": "storefront-classic",
+  "name": "Storefront Classic",
+  "version": "1.1.0",
   "rendererApiVersion": 1,
+  "businessProfiles": ["online_store", "digital_goods"],
+  "capabilities": ["catalog", "cart", "checkout", "orders", "blog", "faq", "locations", "buyer_auth", "chat"],
   "sections": [
     "hero",
     "text_block",
@@ -22,11 +26,24 @@
     "blog_search",
     "blog_collection"
   ],
-  "capabilities": [
-    "server_render",
-    "preview",
-    "catalog_read",
-    "order_detail",
-    "client_bundle"
+  "pageOverrides": ["order_detail", "header"],
+  "entry": { "server": "dist/server.cjs", "client": "dist/client.js" },
+  "defaultPages": [
+    {
+      "slug": "home",
+      "title": "Beranda",
+      "isHome": true,
+      "sections": [
+        { "type": "hero", "content": { "subtitle": "Koleksi terbaru", "show_whatsapp_cta": true } },
+        { "type": "category_grid", "content": { "title": "Belanja berdasarkan kategori" } },
+        { "type": "products_grid", "content": { "title": "Pilihan untuk Anda", "filter_type": "product" } },
+        { "type": "cta", "content": { "title": "Butuh bantuan memilih?", "button_text": "Chat kami", "button_action": "whatsapp" } }
+      ]
+    },
+    {
+      "slug": "faq",
+      "title": "FAQ",
+      "sections": [{ "type": "faq_list", "content": { "title": "Pertanyaan Umum" } }]
+    }
   ]
 }

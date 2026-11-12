@@ -1,0 +1,53 @@
+{
+  "isPreview": true,
+  "websiteSlug": "/toko-nusantara",
+  "profile": {
+    "name": "Toko Nusantara",
+    "tagline": "Pilihan lengkap untuk rumah dan gaya hidup",
+    "whatsapp": "+6281234567890"
+  },
+  "templateTheme": {
+    "colors": {
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text": "#172033",
+      "muted": "#64748B",
+      "accent": "#E0679A",
+      "onAccent": "#FFFFFF",
+      "border": "#E2E8F0"
+    }
+  },
+  "websiteTheme": {},
+  "pages": [
+    { "slug": "home", "title": "Beranda", "isHome": true, "placement": "header" },
+    { "slug": "tentang", "title": "Tentang Kami", "placement": "header" },
+    { "slug": "faq", "title": "FAQ", "placement": "footer" }
+  ],
+  "sections": [
+    { "id": "hero", "type": "hero", "content": { "title": "Produk Pilihan", "subtitle": "Koleksi terbaru", "body": "Belanja mudah dan terpercaya." } },
+    { "id": "categories", "type": "category_grid", "content": { "title": "Belanja berdasarkan kategori" } },
+    { "id": "products", "type": "products_grid", "content": { "title": "Pilihan untuk Anda" } },
+    { "id": "cta", "type": "cta", "content": { "title": "Butuh bantuan memilih?" } }
+  ],
+  "products": [
+    { "id": "bag-1", "name": "Tas Kulit Arunika", "slug": "tas-kulit-arunika", "description": "Tas kulit untuk menemani aktivitas harian.", "price": 750000, "priceLabel": "Rp750.000", "category": "Tas" },
+    { "id": "lamp-1", "name": "Lampu Meja Senja", "slug": "lampu-meja-senja", "description": "Lampu meja minimalis dengan cahaya hangat.", "price": 325000, "priceLabel": "Rp325.000", "category": "Rumah" }
+  ],
+  "categories": [
+    { "id": "cat-bags", "label": "Tas & Dompet", "description": "Koleksi tas pilihan", "images": [] },
+    { "id": "cat-home", "label": "Rumah", "description": "Perlengkapan rumah", "images": [] }
+  ],
+  "locations": [],
+  "faqs": [],
+  "blogPosts": [],
+  "auth": {
+    "isLoggedIn": true,
+    "username": "Nadia",
+    "cartHref": "/toko-nusantara/cart",
+    "ordersHref": "/toko-nusantara/orders",
+    "tagihanHref": "/toko-nusantara/tagihan",
+    "calendarHref": "/toko-nusantara/calendar",
+    "chatHref": "/toko-nusantara/chat",
+    "profileHref": "/toko-nusantara/profile"
+  }
+}
